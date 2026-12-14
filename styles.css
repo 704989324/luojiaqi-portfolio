@@ -28,3 +28,11 @@
 @media (max-width: 560px) {
   .project-video { grid-column: 1 / -1; }
 }
+
+/* LCC portfolio case-study galleries */
+.project-gallery{grid-column:2 / -1;display:grid;grid-template-columns:1fr;gap:22px;margin-top:26px;min-width:0}
+.project-gallery figure{margin:0;min-width:0}
+.project-gallery img{display:block;width:100%;height:auto;aspect-ratio:2730 / 1040;object-fit:contain;background:#e9e9e4}
+.project-gallery figcaption{padding-top:7px;text-align:right;color:#85877e;font:8px var(--mono);letter-spacing:.08em}
+.project-gallery + .project-video{grid-column:2 / -1;width:100%;max-width:none;margin-top:24px;aspect-ratio:16 / 9}
+@media(max-width:560px){.project-gallery{grid-column:1 / -1;gap:14px}.project-gallery + .project-video{grid-column:1 / -1}}
