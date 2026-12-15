@@ -13,8 +13,8 @@
 :root {
   --ink: #2b211e;
   --red: #7c2834;
-  --paper: #faf6f0;
-  --line: #ded4ca;
+  --paper: #fff;
+  --line: #e2dee7;
   --side: clamp(22px, 4.2vw, 88px);
   --bar: clamp(76px, 10svh, 110px);
 }
@@ -56,7 +56,7 @@ nav { display: flex; gap: clamp(24px, 3.3vw, 62px); }
 nav a { position: relative; padding-block: 10px; }
 nav a[aria-current]::before { content: ""; position: absolute; width: 6px; height: 6px; background: var(--red); border-radius: 50%; top: calc(50% - 3px); left: -12px; }
 nav a:hover, .case-tools a:hover, .current:hover strong, .project:hover, .contact-email:hover { color: var(--red); }
-.contact-link { justify-self: end; display: flex; gap: .8em; align-items: center; border: 1px solid #bbb9b4; padding: .63em 1.22em; border-radius: 99px; }
+.contact-link { justify-self: end; display: flex; gap: .8em; align-items: center; border: 1px solid #c1bbc8; padding: .63em 1.22em; border-radius: 99px; }
 .contact-link span,.project i { font-family: Arial,sans-serif; font-size: 1.25em; line-height: 1; font-style: normal; }
 .contact-link:hover,.arrow:hover { background: var(--ink); color: white; border-color: var(--ink); }
 #work {
@@ -65,7 +65,7 @@ nav a:hover, .case-tools a:hover, .current:hover strong, .project:hover, .contac
   flex-direction: column;
   text-align: center;
   justify-content: space-between;
-  background: radial-gradient(ellipse 64% 49% at 50% 53%, #ede1d5 0%, transparent 100%);
+  background: radial-gradient(ellipse at 53% 57%, #e9e3f1 0%, #f5f2f8 49%, #fff 86%);
 }
 h1 {
   padding: clamp(18px,4svh,64px) 0 0;
@@ -98,7 +98,7 @@ em, .about-lead { font: italic 400 1.13em/1 "Instrument Serif",Georgia,serif; co
 .panel {
   display: block;
   border-radius: 5.5% / 5.5%;
-  box-shadow: 0 22px 32px -17px #39291f51, 0 5px 11px -7px #35241c35;
+  box-shadow: 0 22px 32px -17px #37294742, 0 5px 11px -7px #3024392a;
   cursor: pointer;
 }
 .panel::before {
@@ -107,7 +107,7 @@ em, .about-lead { font: italic 400 1.13em/1 "Instrument Serif",Georgia,serif; co
   inset: 100% 6% -5%;
   border-radius: 50%;
   transform: translateY(15px);
-  background: #4730262a;
+  background: #38274624;
   filter: blur(14px);
   pointer-events: none;
 }
@@ -120,7 +120,7 @@ em, .about-lead { font: italic 400 1.13em/1 "Instrument Serif",Georgia,serif; co
 .current span, .project span { font-size: .9rem; color: #66635f; }
 .arrow {
   border-radius: 50%;
-  border: 1px solid #c4c0ba;
+  border: 1px solid #c8c1cf;
   width: 48px;
   height: 48px;
   flex: none;
