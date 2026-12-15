@@ -68,8 +68,8 @@ function resize() {
   const w = stage.clientWidth;
   const h = stage.clientHeight;
   if (!w || !h) return;
-  width = Math.min(w * (w <= 760 ? .68 : .29), h * 1.08);
-  const height = Math.min(h * .81, width * 1.16);
+  width = Math.min(w * (w <= 760 ? .68 : .29), h * .83);
+  const height = width * 1.025;
   focal = width * 2.55;
   camera.position.z = focal;
   camera.aspect = w / h;
