@@ -52,10 +52,10 @@ function draw() {
     const offset = wrap(index - position + count / 2) - count / 2;
     const distance = Math.abs(offset);
     const depth = 0.24 * distance;
-    const projectedX = 1.08 * distance - 0.17 * distance * distance;
+    const projectedX = 1.13 * distance - 0.20 * distance * distance;
     const x = Math.sign(offset) * projectedX;
     panel.position.set(width * x * (1 + depth), 0, -focal * depth);
-    panel.rotation.y = 0.29 * offset + tilt * 0.085;
+    panel.rotation.y = 0.35 * offset + tilt * 0.085;
     panel.element.style.opacity = Math.min(1, (2.5 - distance) * 2.6);
     panel.element.style.zIndex = Math.round(100 - distance * 20);
   });
@@ -68,8 +68,8 @@ function resize() {
   const w = stage.clientWidth;
   const h = stage.clientHeight;
   if (!w || !h) return;
-  width = Math.min(w * (w <= 760 ? .68 : .29), h * .83);
-  const height = width * 1.025;
+  width = Math.min(w * (w <= 760 ? .76 : .30), h * 1.4);
+  const height = width * 9 / 16;
   focal = width * 2.55;
   camera.position.z = focal;
   camera.aspect = w / h;
