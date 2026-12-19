@@ -52,7 +52,8 @@ function draw() {
     const offset = wrap(index - position + count / 2) - count / 2;
     const distance = Math.abs(offset);
     const depth = 0.24 * distance;
-    const projectedX = 1.13 * distance - 0.20 * distance * distance;
+    const projectedX = 1.20 * distance - 0.23 * distance * distance;
+    panel.scale.setScalar(1 + .15 * Math.max(0, 1 - distance));
     const x = Math.sign(offset) * projectedX;
     panel.position.set(width * x * (1 + depth), 0, -focal * depth);
     panel.rotation.y = 0.35 * offset + tilt * 0.085;
@@ -68,7 +69,8 @@ function resize() {
   const w = stage.clientWidth;
   const h = stage.clientHeight;
   if (!w || !h) return;
-  width = Math.min(w * (w <= 760 ? .76 : .30), h * 1.4);
+  const cardFraction = w >= window.innerHeight ? .30 : w <= 760 ? .70 : .50;
+  width = Math.min(w * cardFraction, h * 1.30);
   const height = width * 9 / 16;
   focal = width * 2.55;
   camera.position.z = focal;
@@ -121,6 +123,35 @@ document.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') move(target + 1);
   if (event.key === 'ArrowLeft') move(target - 1);
 });
+
+// One trackpad gesture advances one work. Let vertical scrolling leave the
+// gallery at either end, or whenever the visitor has scrolled past its top.
+let lastWheel = 0;
+let wheelDistance = 0;
+let advanced = false;
+stage.addEventListener('wheel', event => {
+  if (event.ctrlKey || event.metaKey || drag || !event.cancelable) return;
+  const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+  const delta = horizontal ? event.deltaX : event.deltaY;
+  if (!delta || (!horizontal && window.scrollY > 1)) return;
+
+  const now = performance.now();
+  if (now - lastWheel > 160 || wheelDistance * delta < 0) {
+    wheelDistance = 0;
+    advanced = false;
+  }
+  lastWheel = now;
+  const next = wrap(target) + Math.sign(delta);
+  if (!horizontal && !advanced && (next < 0 || next >= count)) return;
+  event.preventDefault();
+  if (advanced) return;
+
+  wheelDistance += event.deltaMode === 0 ? delta : delta * 32;
+  if (Math.abs(wheelDistance) >= 24) {
+    advanced = true;
+    move(target + Math.sign(delta));
+  }
+}, { passive: false });
 
 let suppressClick = false;
 stage.addEventListener('pointerdown', event => {
