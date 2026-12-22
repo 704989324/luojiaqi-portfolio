@@ -225,7 +225,7 @@ function route() {
   select('#work').hidden = isCase;
   cases.forEach((article, index) => {
     article.hidden = active !== index;
-    if (article.hidden) article.querySelector('video').pause();
+    if (article.hidden) article.querySelector('video')?.pause();
   });
   if (isCase) {
     move(active, true);
