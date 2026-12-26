@@ -347,72 +347,15 @@ h2 em, .board-title em { font-size: 1.12em; font-weight: 400; white-space: nowra
 .pages button { padding-inline: 7px; }
 
 /* Case studies */
-/* Only the active project supplies the palette, including both standalone editions. */
 .reading, .edition {
-  --wash: #dcefff;
-  --glow: #dfdfff;
-  --sky: #eef5ff;
-  --page: #fbfcff;
-  --boards: #f5f7fe;
-  --end: #e4eeff;
   background:
-    radial-gradient(var(--halo, ellipse 44% 420px at 76% 270px), var(--glow), transparent),
-    linear-gradient(145deg, var(--wash), transparent 45%) top / 100% 800px no-repeat,
-    linear-gradient(var(--sky), var(--page) 810px, var(--boards) 93%, var(--end));
+    radial-gradient(ellipse 44% 420px at 76% 270px,var(--tint,#dfdfff),transparent),
+    linear-gradient(145deg,#dcefff,transparent 45%) top / 100% 800px no-repeat,
+    linear-gradient(#eef5ff,#fbfcff 810px,#f5f7fe 93%,#e4eeff);
 }
-.reading:has(#project-03:not([hidden])) { --glow: #b9dcff; }
-.reading:has(#project-01:not([hidden])) {
-  --wash: #ffd8e3;
-  --glow: #ffb9cc;
-  --sky: #ffedf2;
-  --page: #fff9f9;
-  --boards: #fff4f6;
-  --end: #ffdde7;
-  --ink: #401d2c;
-  --text: #654051;
-  --accent: #a11a48;
-  --gleam: #ff88ac;
-}
-.reading:has(#project-05:not([hidden])) {
-  --wash: #dcedbb;
-  --glow: #ffeb8c;
-  --sky: #f6f9dc;
-  --page: #fbfdf3;
-  --boards: #f6f9ec;
-  --end: #e1edbd;
-  --ink: #17392c;
-  --text: #395647;
-  --accent: #28613c;
-  --gleam: #a4ce4e;
-}
-.reading:has(#project-04:not([hidden])), .edition {
-  color-scheme: dark;
-  --wash: #35090e;
-  --sky: #0b090b;
-  --glow: #b4081a;
-  --page: #0b090b;
-  --boards: #100e10;
-  --end: #29090e;
-  --ink: #fff8f6;
-  --text: #e7d6d8;
-  --accent: #ff6970;
-  --gleam: #ff142d;
-  --glass: linear-gradient(135deg,#342125ba,#1b1215c9);
-  --lift: inset 0 1px 1px #ffffff20, 0 14px 32px -14px #000a;
-  --edge: #ffb7bb45;
-  --bar-glass: linear-gradient(120deg,#201517f2,#150d10dd);
-  --rim: #ff5c672b;
-  --shadow: #0009;
-  --hover-glass: #381820;
-  --eclipse: #ff9b9f50;
-  --hover-ink: #260509;
-}
-@media (max-width: 760px) {
-  .reading:has(#project-04:not([hidden])), .edition {
-    --halo: ellipse 38% 265px at 88% 202px;
-    --accent: #ff8389;
-  }
-}
+body:has(#project-01:not([hidden])) { --tint: #ffdbe6; }
+body:has(#project-03:not([hidden])) { --tint: #b9dcff; }
+body:has(#project-05:not([hidden])) { --tint: #ffebcd; }
 .cases { width: min(91%,1600px); margin: auto; }
 .case-tools {
   position: sticky;
@@ -501,6 +444,38 @@ figcaption::before { content: ""; flex: 1; border-bottom: var(--rule); }
 .interrupt-edition-label strong { font-size: clamp(1.25rem,2.25vw,2.4rem); letter-spacing: -.05em; font-weight: 500; }
 .interrupt-edition-label > span { white-space: nowrap; color: var(--accent); font-size: .94rem; }
 .reading .section-pad { display: none; }
+/* Interrupt Protocol — shared by the edition chooser and both readers. */
+.reading:has(#project-04:not([hidden])), .edition {
+  background: #fff;
+  --ink: #171820;
+  --text: #484956;
+  --accent: #42434b;
+  --line: #e6e5ec;
+  --rule: 1px solid var(--line);
+  --lift: 0 10px 28px -16px #26223e30;
+}
+:is(.reading:has(#project-04:not([hidden])), .edition) :is(.case-tools, .topbar.raised, .contact-link:not(:hover)) {
+  background: #ffffffed;
+  border-color: var(--line);
+  box-shadow: 0 5px 18px -8px #2423371a;
+}
+#project-04 .case-intro h2 em { color: #cc1624; }
+#project-04 .eyebrow::before {
+  background: radial-gradient(circle at 30% 22%, white, #ffaba5 25%, #bd1625 58%, #fff5f4);
+}
+#project-04 .object::before, #project-04 .object::after {
+  border-color: #eee9e9;
+  box-shadow: none;
+}
+#project-04 .interrupt-edition {
+  background: white;
+  border-color: var(--line);
+}
+.edition .tag-list span { background: #f7f7fa; border-color: var(--line); color: var(--text); }
+.edition :is(.board-title span, figcaption) { color: var(--text); }
+.edition dialog { background: white; }
+.edition .case-tools::before { background: #cc1624; }
+
 /* Profile */
 .section-pad {
   scroll-margin-top: var(--bar);
@@ -574,39 +549,6 @@ dialog[open] { display: flex; flex-direction: column; }
 .viewport { display: flex; overflow: auto; overscroll-behavior: contain; flex: 1; }
 .viewport img { width: min(97vw, (100dvh - 90px) * 2.62); height: auto; flex: none; margin: auto; box-shadow: 0 10px 40px #293e6426; cursor: zoom-in; }
 .viewport.large img { width: max(180vw,1850px); cursor: zoom-out; }
-
-/* Keep chrome, page captions and the full-size viewer in the same palette. */
-:where(.reading:has(:is(#project-01,#project-04,#project-05):not([hidden])), .edition) {
-  --rule: 1px solid var(--edge, color-mix(in srgb, var(--accent) 23%, transparent));
-  --shade: var(--shadow, color-mix(in srgb, var(--ink) 20%, transparent));
-  --frame: 1px solid var(--edge, #ffffffe6);
-  --overlay: var(--bar-glass, color-mix(in srgb, var(--page) 86%, transparent));
-
-  & ::selection { color: var(--page); background: var(--accent); }
-  & .eyebrow::before {
-    background: radial-gradient(circle at 32% 24%, white 4%, var(--gleam) 25%, var(--accent) 60%, white);
-    box-shadow: 0 2px 5px var(--shade);
-  }
-  & .topbar.raised, & .case-tools {
-    background: var(--overlay);
-    box-shadow: 0 8px 32px -18px var(--shade);
-  }
-  & .case-tools, & .interrupt-edition, & .viewer-tools :is(button,a) { border: var(--frame); }
-  & .case-tools::before { background: linear-gradient(90deg,var(--gleam),var(--accent)); }
-  & .contact-link { background: var(--glass); border: var(--frame); box-shadow: var(--lift); }
-  & .contact-link:hover { color: var(--page); background: var(--ink); }
-  & .object::before, & .object::after { border-color: var(--eclipse, #fffffff0); }
-  & .object img { filter: drop-shadow(0 14px 12px var(--shade)); }
-  & .tag-list span { color: var(--accent); border: var(--frame); }
-  & .project-video { box-shadow: 0 0 0 5px var(--rim,#ffffffab), 0 26px 52px -24px var(--shade); }
-  & .play span { color: var(--ink); background: var(--overlay); border: var(--frame); }
-  & .play:is(:hover,:focus-visible) span { background: var(--hover-glass,white); }
-  & .board-title span, & figcaption { color: var(--text); }
-  & .project-gallery figure > a { background: var(--page); box-shadow: 0 12px 30px -16px var(--shade); }
-  & .project-gallery figure > a:hover { box-shadow: 0 15px 38px -13px var(--shade); }
-  & dialog { background: linear-gradient(145deg,var(--wash),var(--page) 60%,var(--end)); }
-  & .viewer-tools :is(button,a):hover { color: var(--hover-ink,white); }
-}
 
 @media (max-width: 960px) {
   .project span { display: none; }
