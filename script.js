@@ -222,6 +222,8 @@ function route() {
   const active = links.findIndex(link => link.hash === hash);
   const isCase = active >= 0;
   select('.cases').hidden = !isCase;
+  select('.jump').hidden = !cases[active]?.querySelector('video');
+  document.body.classList.toggle('reading', isCase);
   select('#work').hidden = isCase;
   cases.forEach((article, index) => {
     article.hidden = active !== index;
@@ -232,7 +234,7 @@ function route() {
     select('.next-case').href = links[wrap(active + 1)].hash;
   }
   document.title = isCase ? links[active].querySelector('strong').textContent + ' — Luo Jia Qi' : 'Luo Jia Qi — Portfolio';
-  const section = ['#about','#experience','#contact'].includes(hash) ? hash : '#work';
+  const section = ['#about','#experience','#skills','#contact'].includes(hash) ? hash : '#work';
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === section) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
